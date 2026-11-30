@@ -18,6 +18,7 @@ export function initialState(config) {
     return {
         position: { x: config.start.x, y: config.start.y },
         movesRemaining: config.initialMoves,
+        // movesRemaining: "six",
         score: 0,
         collected: [],
         status: "playing",

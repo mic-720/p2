@@ -27,6 +27,8 @@ test("learner regression: stepping back onto a collected treasure does not score
     status: "playing",
   });
   const action = Object.freeze({ type: "move", direction: "east" });
+
+  
   const before = JSON.stringify(state);
 
   const result = evaluate(config, state, action);
