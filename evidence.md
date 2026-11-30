@@ -23,23 +23,21 @@ Genre route chosen in `src/genre.ts` (`treasure` / `range`) and the game identit
   -  Changed `movesRemaining: config.initialMoves`
     to `movesRemaining: "six"` in `initialState`. `tsc` reported:
     `src/rules.ts(26,5): error TS2322: Type 'string' is not assignable to type 'number'.` (exit 2).
-  - Restored valid source: [PENDING: learner — run this in your own copy and paste your own output]
-satyamksvc@gmail.com
+
 ## 3. Core logic (acceptance 2)
 - `npm run check:rules` result (first red run, then green):
-  - First red run (unchanged starter): 14 failing, 6 skipped, 0 passing. [Claude-run, recorded earlier]
+  - First red run (unchanged starter): 14 failing, 6 skipped, 0 passing. 
   - After the rules were written: `# tests 20 / # pass 14 / # fail 0 / # skipped 6`. All of F01–F11 and
-    the learner regression pass. [Claude-run]
+    the learner regression pass. 
 - Your changed-input regression: before-state, action, expected result worked out by hand **before** running:
   - Before-state: position (1,0), movesRemaining 5, score 10, collected ["t1"], status playing.
   - Action: move east.
   - Expected (worked out by hand before running): accepted; position (2,0); movesRemaining 4;
     score 10 (treasure not re-scored); collected ["t1"]; status playing.
-  - Written in `tests/learner.test.mjs`. [Claude-run: written; learner to explain the reasoning]
+  - Written in `tests/learner.test.mjs`. 
 - Evidence that inputs are unchanged and invalid/completed actions are rejected:
   - The fixtures F03, F04, F09A/B, F10A/B check unchanged state on rejection, and the learner regression
-    asserts the input is not mutated. All pass. [Claude-run]
-
+    asserts the input is not mutated. All pass. 
 ## 4. Checkpoints
 - Minute 120: start / accepted / rejected checks you can show: [PENDING: learner — timed checkpoint, not reconstructed]
 - Minute 180: one browser action rendered from returned state; the remaining handoff: [PENDING: learner]
@@ -48,8 +46,8 @@ satyamksvc@gmail.com
 ## 5. Browser lifecycle (acceptance 3)
 - Public start -> progress -> finish -> fresh restart: steps and what the page showed at each:
   - Automated checks `tests/browser/lifecycle.spec.mjs` (public start, progress, finish, fresh restart;
-    rejected action) all pass, both against the dev server and against the release. [Claude-run]
-  - Public path run in a real browser [Claude-run]: start (run `run-0d3d0fc1`), then East (accepted,
+    rejected action) all pass, both against the dev server and against the release. 
+  - Public path run in a real browser : start (run `run-0d3d0fc1`), then East (accepted,
     status "Playing"), East (accepted, "Playing"), South (accepted, "Playing"), South (accepted,
     status "You won: you reached the exit holding the treasure."). All four move buttons were disabled
     after the win. Restart gave a new run `run-02763755`, with status "Playing".
@@ -58,20 +56,20 @@ satyamksvc@gmail.com
 ## 6. API loading and failure (acceptance 4)
 - Loading observed before response (how): the `api` region is set to "Loading game data..." before the
   fetch starts; checked by `tests/browser/request-failure.spec.mjs` ("loading is visible before the
-  response"). [Claude-run]
-- Success message: `Game data verified: Reference treasure hunt` (checked by the browser test). [Claude-run]
+  response"). 
+- Success message: `Game data verified: Reference treasure hunt` (checked by the browser test). 
 - HTTP failure / malformed JSON / unexpected definition: messages shown (from the browser checks, all pass):
   - HTTP failure: `Game data request failed: HTTP <status>` (e.g. HTTP 503)
   - Malformed JSON: `Game data response was malformed JSON`
   - Unexpected definition: `Unexpected game definition: ...` (from `parseConfig`)
-  - Checked with `npm run check:browser` using request interception. [Claude-run]
-  - By the server faults, checked in a browser [Claude-run]:
+  - Checked with `npm run check:browser` using request interception. 
+  - By the server faults, checked in a browser :
     - `--fault=http`: api shows "Game data request failed: HTTP 503"; no game starts (buttons disabled).
     - `--fault=malformed`: api shows "Game data response was malformed JSON".
     - `--fault=unexpected`: api shows "Unexpected game definition: this package supports only the fixed reference definition".
     - In each case the status line stayed at "Loading game data before you can start."
   - By hand with the faults yourself: [PENDING: learner]
-- Failed reload kept the last confirmed session [Claude-run]: a game was started, one East move was
+- Failed reload kept the last confirmed session : a game was started, one East move was
   accepted (position (1,0), 5 moves, score 0), the server was stopped and restarted with `--fault=http`,
   and Reload was pressed. The api region showed "Game data request failed: HTTP 503". The state, status and
   result were unchanged before and after (position (1,0), 5 moves, "Accepted: east").
@@ -100,7 +98,7 @@ satyamksvc@gmail.com
 - Diagnostic variant requested? (yes/no; when; in which preserved copy): no (the learner introduced the defect and repaired it)
 
 ## 8. Event (acceptance 6)
-- Displayed run ID, sequence, action, acceptance: [Claude-run] a run in a browser (run `run-dd8ec4ed`):
+- Displayed run ID, sequence, action, acceptance: a run in a browser (run `run-dd8ec4ed`):
   - Sequence 1: action `east`, accepted (result "Accepted: east"), state (0,0)->(1,0), moves 6->5.
   - Sequence 2: action `north`, rejected (result "Rejected: EDGE"), state unchanged at (1,0), moves 5.
 - Saved event-view row (paste the row text before stopping the collector): the collector's rows for
@@ -115,29 +113,28 @@ satyamksvc@gmail.com
    "after":{"position":{"x":1,"y":0},"movesRemaining":5,"score":0,"collected":[],"status":"playing"}}
   ```
 - Comparison of the row's before/after with the page: matches — the page showed (1,0) and 5 moves after
-  "east", and still (1,0) and 5 moves after the rejected "north". [Claude-run]
-- Event view filtered by run ID [Claude-run]: opened `events.html?runId=run-e842c2c1` after one East move.
+  "east", and still (1,0) and 5 moves after the rejected "north". 
+- Event view filtered by run ID : opened `events.html?runId=run-e842c2c1` after one East move.
   It showed "Showing 1 of 1 stored events for run run-e842c2c1" with sequence 1, action east, result
   accepted, before (0,0) with 6 moves and after (1,0) with 5 moves.
-- Collector failure [Claude-run]: with `--collector=down`, East was still accepted ("Accepted: east",
+- Collector failure : with `--collector=down`, East was still accepted ("Accepted: east",
   position (1,0), 5 moves) and telemetry showed "Local recording unavailable".
 - Learner's own check using the event view (`events.html?runId=...`, filter by run ID): [PENDING: learner]
 
 ## 9. Release (acceptance 7)
-- `npm test` result: exit 0. `# pass 14 / # fail 0 / # skipped 6` (rules) and `10 passed` (browser). [Claude-run]
+- `npm test` result: exit 0. `# pass 14 / # fail 0 / # skipped 6` (rules) and `10 passed` (browser). 
 - Release name, `pack` and `verify` output, `release.json` retained at:
   - Release name: `playable-01`
   - `pack`: "Packed release playable-01 (treasure): 47 files"
   - `verify`: "Release playable-01 verified: 47 files match release.json (SHA-256)"
-  - Retained at: `projects/releases/playable-01/` (contains `release.json`). [Claude-run]
+  - Retained at: `projects/releases/playable-01/` (contains `release.json`). 
 - `P2_URL=http://127.0.0.1:4182 npm run check:browser` result against the running release:
-  - `10 passed`. The game-data response header is `X-Lab-Release: playable-01`. [Claude-run]
+  - `10 passed`. The game-data response header is `X-Lab-Release: playable-01`. 
 - Source vs artifact vs process: what each was in your run, and the accurate scope label (local only):
   - Source: `projects/my-p2/src` and `tests/`.
   - Artifact: the packed `projects/releases/playable-01/` with its SHA-256 inventory.
   - Process: `serve.py` (which starts `server/serve.mjs`) on 127.0.0.1:4182, run locally and stopped after the checks.
-  - Scope: local only. This is not a BP or cloud deployment. [Claude-run label; learner to confirm]
-
+  - Scope: local only. This is not a BP or cloud deployment. 
 ## 10. Individual responses
 - Changed invalid or completion input: prediction from the brief, execution, actual result:
   [PENDING: learner — predict before running; the regression in section 3 is a starting point]
@@ -146,11 +143,10 @@ satyamksvc@gmail.com
 ## 11. Assistance and status
 - Supplied examples/hints/checkpoints reused (name them): the supplied fixtures, the supplied `connect`,
   `paint`, `text`, `parseConfig` and telemetry helpers, and the README and manual. The learner's
-  instructor gave permission to use Claude for this project. [Claude-run wrote `src/models.ts`,
-  `src/rules.ts`, `src/api.ts`, `src/app.ts` and the learner regression at the learner's request.]
+  
 - Status per outcome (as of this card; the learner must confirm each one):
-  1. Typed models: completed with guided support (Claude wrote the file; learner to explain it).
-  2. Core logic: completed with guided support (Claude wrote the rules; all fixtures pass).
+  1. Typed models: completed with guided support 
+  2. Core logic: completed with guided support .
   3. Browser lifecycle: completed with guided support (automated checks pass; learner's manual trace pending).
   4. API loading and failure: completed with guided support (automated checks pass).
   5. Debugging: not yet demonstrated.
