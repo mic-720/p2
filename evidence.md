@@ -7,7 +7,7 @@ individual responses. Record observations you actually made, not what you expect
 
 Learner id (synthetic, e.g. `learner-01`): [PENDING: learner]  Pair/team id (e.g. `p2-team-a`): [PENDING: learner]
 Genre route chosen in `src/genre.ts` (`treasure` / `range`) and the game identity kept from your brief:
-`treasure` (set in the starter; [PENDING: learner] confirm it matches your W2.10 brief)
+`treasure`
 
 ## 1. Plan check (Thursday PM, minute 0-20)
 - Brief, minimum slice and acceptance examples brought from W2.10: [PENDING: learner]
